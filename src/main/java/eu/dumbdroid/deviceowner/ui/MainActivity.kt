@@ -10,7 +10,7 @@ import eu.dumbdroid.deviceowner.storage.PinStorage
 
 class MainActivity : AppCompatActivity(),
     PinEntryFragment.Callback,
-    RestrictionFragment.Callback,
+    HomeFragment.Callback,
     ChangePinFragment.Callback {
 
     private lateinit var pinStorage: PinStorage
@@ -40,29 +40,36 @@ class MainActivity : AppCompatActivity(),
 
     private fun showPinEntry() {
         if (!pinStorage.isPinSet()) {
-            showRestrictionScreen()
+            showHomeScreen()
             return
         }
-        // A previous Change PIN screen must not expose settings through Back.
+        // No protected subpage may remain accessible through Back.
         supportFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
             .replace(R.id.content_container, PinEntryFragment.newInstance())
             .commitNow()
     }
 
-    private fun showRestrictionScreen() {
+    private fun showHomeScreen() {
         supportFragmentManager.beginTransaction()
-            .replace(R.id.content_container, RestrictionFragment.newInstance())
+            .replace(R.id.content_container, HomeFragment())
             .commit()
     }
 
     override fun onPinVerified() {
-        showRestrictionScreen()
+        showHomeScreen()
     }
 
-    override fun onRequestChangePin() {
+    override fun onOpenPage(page: HomeFragment.Page) {
+        val fragment = when (page) {
+            HomeFragment.Page.TEMPORARY -> RestrictionFragment.newInstance(permanent = false)
+            HomeFragment.Page.PERMANENT -> RestrictionFragment.newInstance(permanent = true)
+            HomeFragment.Page.INTERNET -> InternetControlsFragment()
+            HomeFragment.Page.INSTALLATION -> AppInstallationFragment()
+            HomeFragment.Page.PIN -> ChangePinFragment.newInstance()
+        }
         supportFragmentManager.beginTransaction()
-            .replace(R.id.content_container, ChangePinFragment.newInstance())
+            .replace(R.id.content_container, fragment)
             .addToBackStack(null)
             .commit()
     }
@@ -79,7 +86,7 @@ class MainActivity : AppCompatActivity(),
         if (pinStorage.isPinSet()) {
             showPinEntry()
         } else {
-            showRestrictionScreen()
+            showHomeScreen()
         }
     }
 }

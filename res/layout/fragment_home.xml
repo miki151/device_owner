@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:theme="@android:style/Theme.DeviceDefault.Settings"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:layoutDirection="ltr"
+    android:focusable="false"
+    android:descendantFocusability="afterDescendants">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/app_blocker_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp"
+            android:text="@string/app_blocker_controls_header"
+            android:textAppearance="@style/AppBlockerPageTitle"
+            android:textDirection="locale"
+            android:accessibilityHeading="true"
+            android:focusable="false" />
+
+        <TextView
+            android:id="@+id/temporary_blocks_row"
+            style="@style/AppBlockerMenuRow"
+            android:drawableStart="@drawable/ic_lock_closed"
+            android:text="@string/temporary_app_blocks_title" />
+
+        <TextView
+            android:id="@+id/permanent_blocks_row"
+            style="@style/AppBlockerMenuRow"
+            android:drawableStart="@drawable/ic_permanent_block"
+            android:text="@string/permanent_app_blocks_title" />
+
+        <TextView
+            android:id="@+id/internet_controls_row"
+            style="@style/AppBlockerMenuRow"
+            android:drawableStart="@drawable/ic_internet"
+            android:text="@string/internet_controls_header" />
+
+        <TextView
+            android:id="@+id/app_installation_row"
+            style="@style/AppBlockerMenuRow"
+            android:drawableStart="@drawable/ic_app_installation"
+            android:text="@string/app_installation_title" />
+
+        <TextView
+            android:id="@+id/pin_setup_row"
+            style="@style/AppBlockerMenuRow"
+            android:drawableStart="@drawable/ic_pin"
+            android:text="@string/pin_settings_title" />
+
+    </LinearLayout>
+</ScrollView>

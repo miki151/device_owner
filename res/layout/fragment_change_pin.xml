@@ -15,6 +15,12 @@
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
             android:text="@string/enter_new_pin_title" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/pin_protection_summary" />
+
         <EditText
             android:id="@+id/current_pin_input"
             android:layout_width="match_parent"

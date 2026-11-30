@@ -2,6 +2,24 @@
 
 Used for restricting apps and app installation.
 
+## Navigation
+
+The main page lists temporary app blocks, permanent app blocks, internet controls,
+app installation, and PIN setup in five rows, each with an icon followed by its
+title, using the system Settings theme, row spacing, and focus highlight.
+Use d-pad Up/Down to move, center/Enter to open a page, and Back to return to
+the same row. Navigation does not wrap at either end. The list scrolls when needed
+on smaller displays or with larger text.
+
+App installation contains the combined Play Store and installation restriction;
+Play Store is excluded from the temporary and permanent app lists. Temporary
+and permanent app pages use a four-column drawer with app names under the icons.
+Click an app or press d-pad center to confirm blocking or unblocking it. A padlock
+over the icon indicates a temporary block; a red cross indicates a permanent
+block. Permanent blocks cannot be undone through this UI. Selecting a permanently
+blocked app shows an explanation; policy warnings appear in the app's dialog.
+PIN setup manages the optional PIN protecting all five pages.
+
 ## Internet controls MVP
 
 One optional PIN protects the whole App Blocker: app restrictions, Private DNS,

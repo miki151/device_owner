@@ -3,4 +3,36 @@
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="android:statusBarColor" tools:targetApi="l">@color/md_theme_light_primary</item>
     </style>
+
+    <!-- Match SettingsLib's expanded Settings page title. -->
+    <style name="AppBlockerPageTitle" parent="@android:style/TextAppearance.DeviceDefault.Widget.ActionBar.Title">
+        <item name="android:fontFamily">@*android:string/config_headlineFontFamily</item>
+        <item name="android:textSize">36dp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <!-- Compact Settings-style rows: 64dp height, 24dp icons, 32dp inset. -->
+    <style name="AppBlockerMenuRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">32dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textDirection">locale</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceListItem</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@*android:string/config_headlineFontFamily</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">marquee</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:drawableTint">?android:attr/textColorPrimary</item>
+        <item name="android:background">@drawable/menu_row_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">false</item>
+    </style>
 </resources>

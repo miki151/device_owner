@@ -8,7 +8,12 @@
     <string name="app_name">Device Owner Control</string>
     <string name="top_level_settings_title">Appblocker</string>
     <string name="top_level_settings_summary">Block apps and manage internet controls</string>
-    <string name="app_blocker_controls_header">App Blocker</string>
+    <string name="app_blocker_controls_header">App blocker</string>
+    <string name="temporary_app_blocks_title">Temporary app blocks</string>
+    <string name="permanent_app_blocks_title">Permanent app blocks</string>
+    <string name="app_installation_title">App installation</string>
+    <string name="app_installation_unavailable">Play Store and app installation controls are unavailable because Play Store is not installed.</string>
+    <string name="pin_settings_title">PIN setup</string>
     <string name="internet_controls_header">Internet controls</string>
     <string name="internet_controls_description">Filter websites and block hotspot sharing.</string>
     <string name="pin_protection_summary">One optional PIN protects all App Blocker settings.</string>
@@ -31,7 +36,7 @@
     <string name="internet_control_external">Private DNS is already restricted outside App Blocker. Remove that restriction before configuring filtering here.</string>
     <string name="internet_control_updated">Internet controls updated.</string>
     <string name="internet_control_primary_user">Internet controls are available only for the device’s main user.</string>
-    <string name="app_installation_updates_note">Blocking app installation also blocks app updates. A parent can temporarily allow installation to update apps.</string>
+    <string name="app_installation_updates_note">Blocking app installation also blocks app updates.</string>
     <string name="pin_setup_title">Set Up PIN</string>
     <string name="pin_setup_instructions">Create a PIN to protect App Blocker. This is separate from the device unlock PIN.</string>
     <string name="pin_optional_note">You can skip the PIN, but anyone with device access will be able to change restrictions.</string>
@@ -99,6 +104,11 @@
     <string name="confirm_permanent_block_title">Permanently block app?</string>
     <string name="confirm_permanent_block_message">Permanently block %1$s? This can only be reversed with a factory reset.</string>
     <string name="confirm_permanent_block_positive">Permanently block</string>
+    <string name="confirm_temporary_block_message">Block %1$s until you unblock it?</string>
+    <string name="confirm_temporary_unblock_message">Unblock %1$s?</string>
+    <string name="block_app_button">Block</string>
+    <string name="unblock_app_button">Unblock</string>
+    <string name="permanent_app_block_info">This app is permanently blocked. This can only be reversed with a factory reset.</string>
     <string name="app_temporarily_blocked">%1$s blocked.</string>
     <string name="app_unblocked">%1$s unblocked.</string>
     <string name="app_permanently_blocked">%1$s permanently blocked.</string>
