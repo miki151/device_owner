@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <CheckBox
+        android:id="@+id/website_checkbox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="56dp"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:textDirection="ltr"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/permanent_website_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:minHeight="56dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:singleLine="true"
+        android:ellipsize="marquee"
+        android:textDirection="ltr"
+        android:textSize="16sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:alpha="0.5"
+        android:background="@drawable/menu_row_background"
+        android:focusable="true"
+        android:visibility="gone" />
+
+</LinearLayout>

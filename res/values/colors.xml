@@ -8,4 +8,5 @@
     <color name="blocked_lock_icon">#9B6DFF</color>
     <color name="permanent_block_icon">#B3261E</color>
     <color name="app_list_divider">#1F1C1B1F</color>
+    <color name="website_remove_icon">#D32F2F</color>
 </resources>

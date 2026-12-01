@@ -1,14 +1,14 @@
 package eu.dumbdroid.deviceowner.ui
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
 import eu.dumbdroid.deviceowner.R
 import eu.dumbdroid.deviceowner.policy.DeviceRestrictionManager
 import eu.dumbdroid.deviceowner.policy.InternetRestrictionManager
 import eu.dumbdroid.deviceowner.storage.PinStorage
 
-class MainActivity : AppCompatActivity(),
+class MainActivity : FragmentActivity(),
     PinEntryFragment.Callback,
     HomeFragment.Callback,
     ChangePinFragment.Callback {
@@ -62,8 +62,7 @@ class MainActivity : AppCompatActivity(),
 
     override fun onOpenPage(page: HomeFragment.Page) {
         val fragment = when (page) {
-            HomeFragment.Page.TEMPORARY -> RestrictionFragment.newInstance(permanent = false)
-            HomeFragment.Page.PERMANENT -> RestrictionFragment.newInstance(permanent = true)
+            HomeFragment.Page.APP_BLOCKS -> RestrictionFragment()
             HomeFragment.Page.INTERNET -> InternetControlsFragment()
             HomeFragment.Page.INSTALLATION -> AppInstallationFragment()
             HomeFragment.Page.PIN -> ChangePinFragment.newInstance()

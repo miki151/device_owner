@@ -16,22 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/app_installation_title"
-            android:textAppearance="@style/TextAppearance.AppCompat.Title" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/app_installation_updates_note" />
-
-        <TextView
-            android:id="@+id/device_owner_warning"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/status_policy_access_missing"
-            android:textColor="@color/permanent_block_icon"
-            android:visibility="gone" />
+            android:textAppearance="@style/AppBlockerSubpageTitle" />
 
         <Switch
             android:id="@+id/app_installation_switch"
@@ -40,11 +25,6 @@
             android:layout_marginTop="16dp"
             android:minHeight="48dp"
             android:text="@string/restriction_toggle_label" />
-
-        <TextView
-            android:id="@+id/app_installation_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
 
     </LinearLayout>
 </ScrollView>

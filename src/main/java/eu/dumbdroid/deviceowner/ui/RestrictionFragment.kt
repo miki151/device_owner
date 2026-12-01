@@ -1,6 +1,8 @@
 package eu.dumbdroid.deviceowner.ui
 
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,7 +13,7 @@ import android.widget.GridView
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import android.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import eu.dumbdroid.deviceowner.R
@@ -27,8 +29,7 @@ class RestrictionFragment : Fragment() {
     private var policyAccessWarning: TextView? = null
     private var appDialog: AlertDialog? = null
     private var selectedPackage: String? = null
-    private val permanentMode: Boolean
-        get() = arguments?.getBoolean(ARG_PERMANENT) ?: false
+    private val grayscale = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,10 +45,6 @@ class RestrictionFragment : Fragment() {
         appGrid = view.findViewById(R.id.app_grid)
         appListEmptyText = view.findViewById(R.id.app_list_empty_text)
         policyAccessWarning = view.findViewById(R.id.device_owner_warning)
-        view.requireViewById<TextView>(R.id.app_list_header).setText(
-            if (permanentMode) R.string.permanent_app_blocks_title else R.string.temporary_app_blocks_title,
-        )
-        view.requireViewById<TextView>(R.id.permanent_block_description).isVisible = permanentMode
         return view
     }
 
@@ -135,26 +132,23 @@ class RestrictionFragment : Fragment() {
                 height = iconSize
             }
             iconView.setImageDrawable(restrictionManager.getApplicationIcon(row.app.packageName))
+            iconView.colorFilter = if (row.isPermanent) grayscale else null
+            iconView.alpha = if (row.isPermanent) 0.5f else 1.0f
             nameView.text = row.app.label
             val visiblyBlocked = row.isBlocked || row.state.snapshot?.actualHidden == true
             val labelColors = nameView.context.obtainStyledAttributes(intArrayOf(
-                if (visiblyBlocked) android.R.attr.textColorSecondary else android.R.attr.textColorPrimary,
+                if (row.isPermanent) android.R.attr.textColorSecondary else android.R.attr.textColorPrimary,
             ))
             try {
                 // Reset on every bind so recycled or newly unblocked tiles regain their normal color.
-                nameView.setTextColor(labelColors.getColor(0, if (visiblyBlocked) Color.GRAY else Color.BLACK))
+                nameView.setTextColor(labelColors.getColor(0, if (row.isPermanent) Color.GRAY else Color.BLACK))
             } finally {
                 labelColors.recycle()
             }
-            nameView.alpha = if (visiblyBlocked) 0.5f else 1.0f
-            badge.isVisible = visiblyBlocked
-            badge.setImageResource(
-                if (row.isPermanent) R.drawable.ic_permanent_block else R.drawable.ic_lock_closed,
-            )
-            badge.setColorFilter(
-                if (row.isPermanent) resources.getColor(R.color.permanent_block_icon, null)
-                else Color.BLACK,
-            )
+            nameView.alpha = if (row.isPermanent) 0.5f else 1.0f
+            badge.isVisible = visiblyBlocked && !row.isPermanent
+            badge.setImageResource(R.drawable.ic_lock_closed)
+            badge.setColorFilter(Color.BLACK)
             val description = when {
                 row.isPermanent -> getString(R.string.app_is_permanently_blocked_description, row.app.label)
                 visiblyBlocked -> getString(R.string.app_temporarily_blocked, row.app.label)
@@ -173,35 +167,53 @@ class RestrictionFragment : Fragment() {
         val state = manager.getBlockState(app.packageName)
         val permanent = manager.isApplicationPermanentlyBlocked(app.packageName)
         val canManage = manager.canManagePolicies()
-        val canEdit = canManage && state.snapshot != null && !permanent
-        val message = when {
-            permanent -> getString(R.string.permanent_app_block_info)
-            !canManage -> getString(R.string.status_policy_access_missing)
-            state.snapshot == null -> getString(R.string.app_policy_state_unknown)
-            permanentMode -> getString(R.string.confirm_permanent_block_message, app.label)
-            state.requested -> getString(R.string.confirm_temporary_unblock_message, app.label)
-            else -> getString(R.string.confirm_temporary_block_message, app.label)
+        appDialog?.dismiss()
+        if (permanent || !canManage || state.snapshot == null) {
+            val message = getString(when {
+                permanent -> R.string.permanent_app_block_info
+                !canManage -> R.string.status_policy_access_missing
+                else -> R.string.app_policy_state_unknown
+            })
+            appDialog = AlertDialog.Builder(requireContext())
+                .setTitle(app.label)
+                .setMessage(listOfNotNull(message, state.statusText(requireContext()))
+                    .distinct().joinToString("\n\n"))
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+            return
         }
-        val details = listOfNotNull(message, state.statusText(requireContext())).distinct().joinToString("\n\n")
+
+        // A titleless action chooser; reversible changes apply with this single selection.
+        val actions = arrayOf(
+            getString(if (state.requested) R.string.unblock_app_button else R.string.block_temporarily_action),
+            getString(R.string.block_permanently_action),
+        )
+        appDialog = AlertDialog.Builder(requireContext())
+            .setItems(actions) { _, position ->
+                if (position == 0) setTemporaryBlock(app, !state.requested)
+                else showPermanentBlockPrompt(app)
+            }
+            .show()
+    }
+
+    private fun showPermanentBlockPrompt(app: DeviceRestrictionManager.ManagedApp) {
+        val manager = (requireActivity() as MainActivity).getRestrictionManager()
+        val state = manager.getBlockState(app.packageName)
+        if (!manager.canManagePolicies() || state.snapshot == null ||
+            manager.isApplicationPermanentlyBlocked(app.packageName)) {
+            showAppPrompt(app)
+            return
+        }
+        val details = listOfNotNull(
+            getString(R.string.confirm_permanent_block_message, app.label),
+            state.statusText(requireContext()),
+        ).distinct().joinToString("\n\n")
         appDialog?.dismiss()
         appDialog = AlertDialog.Builder(requireContext())
             .setTitle(app.label)
             .setMessage(details)
-            .apply {
-                if (canEdit) {
-                    setPositiveButton(when {
-                        permanentMode -> R.string.confirm_permanent_block_positive
-                        state.requested -> R.string.unblock_app_button
-                        else -> R.string.block_app_button
-                    }) { _, _ ->
-                        if (permanentMode) permanentlyBlock(app)
-                        else setTemporaryBlock(app, !state.requested)
-                    }
-                    setNegativeButton(R.string.confirm_changes_negative, null)
-                } else {
-                    setPositiveButton(android.R.string.ok, null)
-                }
-            }
+            .setPositiveButton(R.string.confirm_permanent_block_positive) { _, _ -> permanentlyBlock(app) }
+            .setNegativeButton(R.string.confirm_changes_negative, null)
             .show()
     }
 
@@ -269,11 +281,6 @@ class RestrictionFragment : Fragment() {
     )
 
     companion object {
-        private const val ARG_PERMANENT = "permanent"
         private const val STATE_SELECTED_PACKAGE = "selected_package"
-
-        fun newInstance(permanent: Boolean): RestrictionFragment = RestrictionFragment().apply {
-            arguments = Bundle().apply { putBoolean(ARG_PERMANENT, permanent) }
-        }
     }
 }

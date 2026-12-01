@@ -18,14 +18,8 @@
             android:id="@+id/app_list_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.AppCompat.Title" />
-
-        <TextView
-            android:id="@+id/permanent_block_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/permanent_app_selection_description" />
+            android:text="@string/app_blocks_title"
+            android:textAppearance="@style/AppBlockerSubpageTitle" />
 
         <TextView
             android:id="@+id/device_owner_warning"

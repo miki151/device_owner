@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/app_selection_header"
-            android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+            android:textAppearance="@style/AppBlockerSubpageTitle" />
 
         <TextView
             android:id="@+id/app_selection_description"

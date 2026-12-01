@@ -2,74 +2,53 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clipToPadding="false"
-    android:defaultFocusHighlightEnabled="false"
-    android:descendantFocusability="afterDescendants"
     android:fillViewport="true"
     android:focusable="false"
-    android:focusableInTouchMode="false"
-    android:paddingStart="24dp"
-    android:paddingTop="24dp"
-    android:paddingEnd="24dp"
-    android:paddingBottom="24dp">
+    android:descendantFocusability="afterDescendants">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:descendantFocusability="afterDescendants"
-        android:focusable="false"
         android:orientation="vertical">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:padding="24dp"
             android:text="@string/internet_controls_header"
-            android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+            android:textAppearance="@style/AppBlockerSubpageTitle" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/internet_controls_description" />
+            android:id="@+id/edit_domains_button"
+            style="@style/AppBlockerMenuRow"
+            android:drawableStart="@drawable/ic_internet"
+            android:text="@string/blocked_domains_title" />
 
         <Switch
             android:id="@+id/filtering_dns_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
             android:layout_marginTop="12dp"
-            android:minHeight="48dp"
+            android:minHeight="64dp"
             android:text="@string/filtering_dns_label" />
 
+        <!-- Show only an actual policy/read failure, never a provider or on/off summary. -->
         <TextView
             android:id="@+id/filtering_dns_status"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <Button
-            android:id="@+id/edit_dns_button"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/filtering_dns_edit" />
-
-        <Button
-            android:id="@+id/edit_domains_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/blocked_domains_title" />
+            android:layout_marginHorizontal="24dp"
+            android:visibility="gone" />
 
         <Switch
             android:id="@+id/block_tethering_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:minHeight="48dp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginBottom="24dp"
+            android:minHeight="64dp"
             android:text="@string/block_tethering_label" />
-
-        <TextView
-            android:id="@+id/block_tethering_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
 
     </LinearLayout>
 </ScrollView>

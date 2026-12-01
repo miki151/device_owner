@@ -28,6 +28,10 @@ class PinEntryFragment : Fragment() {
         savedInstanceState: Bundle?,
     ): View {
         val view = inflater.inflate(R.layout.fragment_pin_entry, container, false)
+        // ScrollView makes itself focusable even when disabled in XML.
+        view.isFocusable = false
+        view.isFocusableInTouchMode = false
+        view.defaultFocusHighlightEnabled = false
         pinInput = view.findViewById(R.id.pin_input)
         val button = view.findViewById<Button>(R.id.continue_button)
         button!!.setOnClickListener { validatePin() }
@@ -44,6 +48,12 @@ class PinEntryFragment : Fragment() {
         }
         pinInput?.setText("")
         pinInput?.error = null
+        // Request after the window's initial focus/restoration pass as well.
+        pinInput?.let { input ->
+            input.post {
+                if (pinInput === input) input.requestFocus()
+            }
+        }
     }
 
     private fun validatePin() {

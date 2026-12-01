@@ -8,57 +8,19 @@ import eu.dumbdroid.deviceowner.R
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
     enum class Page(val buttonId: Int) {
-        TEMPORARY(R.id.temporary_blocks_row),
-        PERMANENT(R.id.permanent_blocks_row),
+        APP_BLOCKS(R.id.app_blocks_row),
         INTERNET(R.id.internet_controls_row),
         INSTALLATION(R.id.app_installation_row),
         PIN(R.id.pin_setup_row),
     }
 
-    private var selectedPage = Page.TEMPORARY
+    private var selectedPage = Page.APP_BLOCKS
     private var restoringFocus = true
-    private var previousStatusBarColor = 0
-    private var previousLightStatusBar = false
-
-    @Suppress("DEPRECATION")
-    override fun onResume() {
-        super.onResume()
-        val window = requireActivity().window
-        previousStatusBarColor = window.statusBarColor
-        previousLightStatusBar = window.decorView.systemUiVisibility and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR != 0
-        val attributes = requireView().context.obtainStyledAttributes(
-            intArrayOf(android.R.attr.colorBackground, android.R.attr.windowLightStatusBar),
-        )
-        try {
-            window.statusBarColor = attributes.getColor(0, previousStatusBarColor)
-            setLightStatusBar(attributes.getBoolean(1, false))
-        } finally {
-            attributes.recycle()
-        }
-    }
-
-    @Suppress("DEPRECATION")
-    override fun onPause() {
-        requireActivity().window.statusBarColor = previousStatusBarColor
-        setLightStatusBar(previousLightStatusBar)
-        super.onPause()
-    }
-
-    @Suppress("DEPRECATION")
-    private fun setLightStatusBar(light: Boolean) {
-        val decor = requireActivity().window.decorView
-        decor.systemUiVisibility = if (light) {
-            decor.systemUiVisibility or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        } else {
-            decor.systemUiVisibility and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         selectedPage = Page.values().firstOrNull {
             it.name == savedInstanceState?.getString(STATE_SELECTED_PAGE)
-        } ?: Page.TEMPORARY
+        } ?: Page.APP_BLOCKS
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

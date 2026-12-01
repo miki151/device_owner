@@ -5,7 +5,6 @@
 
 
     <string name="pin_entry_title">Ange PIN-kod</string>
-    <string name="pin_entry_description">Ange administratörens PIN-kod för att hantera appbegränsningar.</string>
     <string name="pin_hint">PIN-kod</string>
 
     <string name="continue_button">Fortsätt</string>
@@ -14,35 +13,21 @@
     <string name="pin_too_short">PIN-koden måste bestå av minst 4 siffror.</string>
     <string name="incorrect_pin">Felaktig PIN-kod. Försök igen.</string>
 
-    <string name="restriction_status_on">Appinstallation är blockerad.</string>
-    <string name="restriction_status_off">Appinstallation är tillåten.</string>
     <string name="restriction_toggle_label">Blockera Play Butik och appinstallation</string>
 
-    <string name="app_restrictions_header">Appåtkomst</string>
     <string name="app_restrictions_empty">Inga startbara appar hittades på den här enheten.</string>
 
-    <string name="blocked_apps_header">Blockerade appar</string>
-    <string name="blocked_apps_description">Endast blockerade appar visas här. Använd Lägg till eller ta bort för att ändra listan.</string>
-    <string name="blocked_apps_empty">Inga appar är för närvarande blockerade.</string>
 
-    <string name="permanently_blocked_apps_header">Permanent blockerade appar</string>
-    <string name="permanently_blocked_apps_empty">Inga appar är permanent blockerade.</string>
 
     <string name="play_store_block_label">Play Butik och appinstallation</string>
     <string name="play_store_change_label">Play Butik och appinstallation (%1$s)</string>
 
-    <string name="manage_apps_button">Lägg till eller ta bort</string>
-    <string name="permanently_block_apps_button">Blockera appar permanent</string>
 
-    <string name="status_device_owner_missing">Den här enheten måste konfigurera denna app som enhetsadministratör för att hantera åtkomst till Play Butik.</string>
 
     <string name="blocked_message_title">Play Butik blockerad</string>
     <string name="blocked_message_body">Enhetsadministratören har begränsat åtkomsten till Play Butik. Ange administratörens PIN-kod i appen Device Owner Control för att tillfälligt aktivera åtkomst.</string>
 
-    <string name="lock_button">Lås</string>
 
-    <string name="change_pin_button">Ändra PIN-kod</string>
-    <string name="set_pin_button">Ange PIN-kod</string>
 
     <string name="pin_updated">PIN-kod uppdaterad.</string>
     <string name="pin_removed">PIN-kod krävs inte längre.</string>
@@ -57,7 +42,6 @@
 
     <string name="pin_invalid">Ogiltig PIN-kod.</string>
 
-    <string name="restrictions_error_generic">Det gick inte att uppdatera begränsningen. Kontrollera att denna app är enhetsadministratör.</string>
 
     <string name="device_owner_enabled">Enhetsadministratör aktiverad.</string>
     <string name="device_owner_disabled">Enhetsadministratör inaktiverad.</string>
@@ -88,28 +72,14 @@
     <string name="app_changes_failed">Vissa ändringar kunde inte tillämpas.</string>
     <string name="app_changes_applied">Appbegränsningar uppdaterade.</string>
     <string name="permanent_app_changes_applied">Permanenta appblockeringar uppdaterade.</string>
-    <string name="confirm_permanent_block_title">Blockera appen permanent?</string>
     <string name="confirm_permanent_block_message">Blockera %1$s permanent? Detta kan endast ångras med en fabriksåterställning.</string>
     <string name="confirm_permanent_block_positive">Blockera permanent</string>
     <string name="app_temporarily_blocked">%1$s har blockerats.</string>
     <string name="app_unblocked">%1$s har avblockerats.</string>
     <string name="app_permanently_blocked">%1$s har blockerats permanent.</string>
-    <string name="temporary_app_blocks_title">Tillfälliga appblockeringar</string>
-    <string name="permanent_app_blocks_title">Permanenta appblockeringar</string>
     <string name="app_installation_title">Appinstallation</string>
-    <string name="app_installation_unavailable">Inställningarna för Play Butik och appinstallation är inte tillgängliga eftersom Play Butik inte är installerad.</string>
     <string name="pin_settings_title">Konfigurera PIN-kod</string>
-    <string name="pin_setup_title">Ange PIN-kod</string>
-    <string name="pin_setup_instructions">Skapa en PIN-kod för att skydda Appblockerare. Den är separat från PIN-koden som låser upp enheten.</string>
-    <string name="pin_optional_note">Du kan hoppa över PIN-koden, men då kan alla med åtkomst till enheten ändra begränsningarna.</string>
-    <string name="temporarily_block_app_description">Blockera %1$s tillfälligt</string>
-    <string name="temporarily_unblock_app_description">Avblockera %1$s</string>
-    <string name="permanently_block_app_description">Blockera %1$s permanent</string>
     <string name="app_is_permanently_blocked_description">%1$s är permanent blockerad</string>
-    <string name="permanent_block_unavailable_description">%1$s kan inte blockeras permanent</string>
-    <string name="confirm_temporary_block_message">Blockera %1$s tills du avblockerar appen?</string>
-    <string name="confirm_temporary_unblock_message">Avblockera %1$s?</string>
-    <string name="block_app_button">Blockera</string>
     <string name="unblock_app_button">Avblockera</string>
     <string name="permanent_app_block_info">Den här appen är permanent blockerad. Detta kan endast ångras med en fabriksåterställning.</string>
     <string name="status_policy_access_missing">Appblockerare kan inte komma åt de systemfunktioner som behövs för att hantera appbegränsningar.</string>

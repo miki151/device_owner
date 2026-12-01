@@ -8,8 +8,8 @@ import android.widget.Button
 import android.widget.CompoundButton
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.SwitchCompat
+import android.app.AlertDialog
+import android.widget.Switch
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import eu.dumbdroid.deviceowner.R
@@ -27,7 +27,7 @@ class PermanentBlockSelectionFragment : Fragment() {
     private var cancelButton: Button? = null
 
     private var apps: List<DeviceRestrictionManager.ManagedApp> = emptyList()
-    private val toggleViews = mutableListOf<SwitchCompat>()
+    private val toggleViews = mutableListOf<Switch>()
     private val pendingStates = mutableMapOf<String, Boolean>()
     private var permanentlyBlocked: Set<String> = emptySet()
 
@@ -90,7 +90,7 @@ class PermanentBlockSelectionFragment : Fragment() {
         val inflater = LayoutInflater.from(container.context)
         apps.forEach { app ->
             val itemView = inflater.inflate(R.layout.item_app_toggle, container, false)
-            val switch = itemView.findViewById<SwitchCompat>(R.id.app_toggle_switch)
+            val switch = itemView.findViewById<Switch>(R.id.app_toggle_switch)
                 ?: return@forEach
             val packageView = itemView.findViewById<TextView>(R.id.app_package_text)
                 ?: return@forEach
@@ -160,7 +160,7 @@ class PermanentBlockSelectionFragment : Fragment() {
     }
 
     private fun setSwitchCheckedWithoutCallback(
-        switchView: SwitchCompat?,
+        switchView: Switch?,
         checked: Boolean,
         listener: CompoundButton.OnCheckedChangeListener,
     ) {

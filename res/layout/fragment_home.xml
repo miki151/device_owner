@@ -2,7 +2,6 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:theme="@android:style/Theme.DeviceDefault.Settings"
     android:background="?android:attr/colorBackground"
     android:fillViewport="true"
     android:clipToPadding="false"
@@ -20,23 +19,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="24dp"
-            android:text="@string/app_blocker_controls_header"
+            android:text="@string/top_level_settings_title"
             android:textAppearance="@style/AppBlockerPageTitle"
             android:textDirection="locale"
             android:accessibilityHeading="true"
             android:focusable="false" />
 
         <TextView
-            android:id="@+id/temporary_blocks_row"
+            android:id="@+id/app_blocks_row"
             style="@style/AppBlockerMenuRow"
             android:drawableStart="@drawable/ic_lock_closed"
-            android:text="@string/temporary_app_blocks_title" />
-
-        <TextView
-            android:id="@+id/permanent_blocks_row"
-            style="@style/AppBlockerMenuRow"
-            android:drawableStart="@drawable/ic_permanent_block"
-            android:text="@string/permanent_app_blocks_title" />
+            android:text="@string/app_blocks_title" />
 
         <TextView
             android:id="@+id/internet_controls_row"

@@ -2,7 +2,7 @@ package eu.dumbdroid.deviceowner.ui
 
 import android.content.Context
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import android.app.AlertDialog
 import eu.dumbdroid.deviceowner.R
 import eu.dumbdroid.deviceowner.policy.DeviceRestrictionManager.BlockState
 import eu.dumbdroid.deviceowner.policy.PolicyChangeResult
